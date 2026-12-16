@@ -6,7 +6,7 @@
       "codigo": "3001",
       "nombre": "Ref. 3001",
       "categoria": "Tenis casuales",
-      "precio": null,
+      "precio": 180000,
       "imagen": "img/catalogo/3001/portada.webp",
       "galeria": [
         "img/catalogo/3001/01.webp",
@@ -42,7 +42,7 @@
       "codigo": "3005",
       "nombre": "Ref. 3005",
       "categoria": "Tenis casuales",
-      "precio": null,
+      "precio": 180000,
       "imagen": "img/catalogo/3005/portada.webp",
       "galeria": [
         "img/catalogo/3005/01.webp",
@@ -80,7 +80,7 @@
       "codigo": "3003",
       "nombre": "Ref. 3003",
       "categoria": "Tenis casuales",
-      "precio": null,
+      "precio": 180000,
       "imagen": "img/catalogo/3003/portada.webp",
       "galeria": [
         "img/catalogo/3003/01.webp",
@@ -146,7 +146,7 @@
       "codigo": "3007",
       "nombre": "Ref. 3007",
       "categoria": "Tenis casuales",
-      "precio": null,
+      "precio": 180000,
       "imagen": "img/catalogo/3007/portada.webp",
       "galeria": [
         "img/catalogo/3007/01.webp",
@@ -177,7 +177,7 @@
       "codigo": "3009",
       "nombre": "Ref. 3009",
       "categoria": "Tenis casuales",
-      "precio": null,
+      "precio": 180000,
       "imagen": "img/catalogo/3009/portada.webp",
       "galeria": [
         "img/catalogo/3009/01.webp",
@@ -207,7 +207,7 @@
       "codigo": "015",
       "nombre": "Ref. 015",
       "categoria": "Botines",
-      "precio": null,
+      "precio": 180000,
       "imagen": "img/catalogo/015/portada.webp",
       "galeria": [
         "img/catalogo/015/01.webp",
@@ -244,7 +244,7 @@
       "codigo": "1008",
       "nombre": "Ref. 1008",
       "categoria": "Botines",
-      "precio": null,
+      "precio": 180000,
       "imagen": "img/catalogo/1008/portada.webp",
       "galeria": [
         "img/catalogo/1008/01.webp",
@@ -435,7 +435,7 @@
       "codigo": "1004",
       "nombre": "Ref. 1004",
       "categoria": "Formales",
-      "precio": null,
+      "precio": 180000,
       "imagen": "img/catalogo/1004/portada.webp",
       "galeria": [
         "img/catalogo/1004/01.webp",
