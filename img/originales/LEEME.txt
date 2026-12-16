@@ -1,0 +1,17 @@
+CARPETA DE IMÁGENES ORIGINALES
+==============================
+Las fotos originales (2400x3000, ~1 MB cada una) NO se suben a internet para que
+el catálogo cargue rápido. Están en tu computadora en:
+
+    Escritorio\-------\WEBS\torelly\IMAGENES MODIFICADAS FONDO
+
+Puedes copiarlas aquí si quieres tenerlas junto al catálogo.
+
+Las versiones ajustadas para el catálogo están en img/catalogo/<referencia>/:
+  - portada.webp  → foto de la tarjeta (560 px)
+  - 01.webp, 02.webp… → galería de la vista rápida (900 px, ~20 KB cada una)
+Se hicieron cuadradas quitando solo fondo de arriba y abajo, sin recortar el zapato.
+
+Para fotos nuevas: ponlas en esta carpeta y ejecuta
+    pip install pillow
+    python herramientas/ajustar-imagenes.py

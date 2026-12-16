@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- La clase "js" se agrega en la siguiente línea para activar animaciones solo si hay JavaScript -->
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ✏️ NOMBRE Y DESCRIPCIÓN: lo que aparece en Google y al compartir el enlace -->
+  <title>Catálogo · Torelly — Presencia en cada paso</title>
+  <meta name="claude:search" content="Catálogo web de calzado masculino Torelly: zapatos formales, botines y tenis casuales con fotos por referencia. Se busca por referencia o color, se filtra por categoría y se abre una vista rápida con galería, tallas y botón para pedir por WhatsApp. Diseño negro con un toro de partículas brillantes en la portada.">
+  <meta name="description" content="Catálogo Torelly: zapatos formales, botines y tenis casuales para hombre. Elige tu par y pídelo por WhatsApp.">
+  <meta name="theme-color" content="#0a0908">
+  <meta property="og:title" content="Catálogo Torelly">
+  <meta property="og:description" content="Presencia en cada paso. Mira todos los modelos y precios.">
+  <!-- ✏️ ÍCONO DE LA PESTAÑA: cambia la ruta si usas otro logo -->
+  <link rel="icon" href="img/marca/logo-torelly.svg" type="image/svg+xml">
+
+  <!-- Tipografías (se cargan sin bloquear la página) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&family=Space+Mono&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <!-- ✏️ LOGOTIPO: cambia el archivo img/marca/logo-torelly.svg o la ruta de abajo -->
+      <a class="brand" href="#inicio" aria-label="Torelly, ir al inicio">
+        <img class="brand__logo" src="img/marca/logo-torelly.svg" alt="" width="22" height="22">
+        <span class="brand__name">T0RELLY</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <!-- ✏️ ENLACE A LA PÁGINA PRINCIPAL: cambia el href cuando la web esté publicada -->
+        <a href="#" data-web-principal>Sitio web</a>
+      </nav>
+
+      <!-- ✏️ REDES SOCIALES (encabezado): los enlaces se configuran en app.js → CONFIG.redes -->
+      <div class="social social--top" data-redes aria-label="Redes sociales"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== PORTADA (toro de partículas) ===================== -->
+    <section class="hero" id="inicio" aria-label="Portada">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow reveal">Catálogo · Colección 2026</p>
+        <!-- ✏️ FRASE PRINCIPAL -->
+        <h1 class="hero__title reveal"><em>Torelly.</em> Presencia en cada paso.</h1>
+        <a class="btn btn--light reveal" href="#catalogo">
+          Ver catálogo
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== CATÁLOGO ===================== -->
+    <section class="catalog" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="container">
+        <div class="catalog__head">
+          <div>
+            <p class="eyebrow reveal">Todos los modelos</p>
+            <h2 class="section-title reveal" id="titulo-catalogo">El <em>catálogo</em></h2>
+          </div>
+          <p class="catalog__count" id="contador" aria-live="polite"></p>
+        </div>
+
+        <!-- Buscador y filtros (fijos al hacer scroll) -->
+        <div class="toolbar" id="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="sr-only">Buscar productos</span>
+            <input type="search" id="buscador" placeholder="Buscar modelo, color o categoría…" autocomplete="off">
+          </label>
+          <div class="chips" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+        </div>
+
+        <div class="grid" id="grilla" aria-live="polite"></div>
+
+        <div class="empty" id="vacio" hidden>
+          <p class="empty__title"><em>Sin resultados</em></p>
+          <p>Prueba con otra palabra o elige otra categoría.</p>
+          <button class="btn btn--ghost" type="button" id="limpiar">Ver todo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO COMPRAR ===================== -->
+    <section class="steps" id="como-comprar" aria-labelledby="titulo-pasos">
+      <div class="container">
+        <p class="eyebrow reveal">Fácil y rápido</p>
+        <h2 class="section-title reveal" id="titulo-pasos">Cómo <em>comprar</em></h2>
+        <!-- ✏️ PASOS DE COMPRA: edita los textos libremente -->
+        <ol class="steps__list">
+          <li class="step reveal"><span class="step__n">01</span><h3>Elige tu par</h3><p>Toca cualquier producto para ver tallas, colores y detalles.</p></li>
+          <li class="step reveal"><span class="step__n">02</span><h3>Escríbenos</h3><p>Pulsa “Pedir por WhatsApp” y el mensaje se arma solo con el modelo.</p></li>
+          <li class="step reveal"><span class="step__n">03</span><h3>Recíbelo</h3><p>Confirmamos talla, pago y envío. Tú solo esperas tu Torelly.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="img/marca/logo-torelly.svg" alt="" width="44" height="44" loading="lazy">
+        <p class="footer__tag"><em>Presencia en cada paso.</em></p>
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow">Síguenos</p>
+        <!-- ✏️ REDES SOCIALES (pie de página): se configuran en app.js → CONFIG.redes -->
+        <div class="social social--footer" data-redes data-con-nombre></div>
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow">Más</p>
+        <a class="link" href="#" data-web-principal>Visita nuestra web →</a>
+      </div>
+    </div>
+    <p class="footer__legal container">© <span id="anio"></span> Torelly. Precios sujetos a cambio sin previo aviso.</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
+
+  <!-- ===================== VISTA RÁPIDA (modal) ===================== -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-nombre" hidden>
+    <div class="modal__backdrop" data-cerrar></div>
+    <article class="modal__panel">
+      <button class="modal__close" type="button" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal__media">
+        <img id="modal-img" alt="" width="900" height="900">
+        <div class="thumbs" id="modal-thumbs"></div>
+      </div>
+      <div class="modal__body">
+        <p class="eyebrow" id="modal-cat"></p>
+        <h3 class="modal__name" id="modal-nombre"></h3>
+        <p class="price price--lg" id="modal-precio"></p>
+        <p class="modal__desc" id="modal-desc"></p>
+        <div class="modal__group">
+          <p class="modal__label">Tallas disponibles</p>
+          <div class="sizes" id="modal-tallas" role="radiogroup" aria-label="Elige tu talla"></div>
+        </div>
+        <p class="modal__meta" id="modal-color"></p>
+        <a class="btn btn--light btn--block" id="modal-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Pedir por WhatsApp
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <!-- Íconos (se dibujan una vez y se reutilizan) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.8 3.8v2.6a6.5 6.5 0 0 1-3.8-1.2v6.3A5.6 5.6 0 1 1 11 8.9v2.7a2.9 2.9 0 1 0 2 2.8V3h3.6Z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21h3.1Z"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+
+  <!-- Respaldo de productos para cuando se abre con doble clic (sin servidor) -->
+  <script src="productos-respaldo.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
