@@ -11,7 +11,7 @@
 
 const CONFIG = {
   // ✏️ WHATSAPP: número con código de país, solo dígitos (ej. Colombia 57 + número)
-  whatsapp: "573000000000",
+  whatsapp: "573338102962",
 
   // ✏️ MENSAJE inicial del botón flotante de WhatsApp
   mensajeGeneral: "Hola Torelly 👋 Vi el catálogo y quiero más información.",
