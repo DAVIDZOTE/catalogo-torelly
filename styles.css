@@ -148,7 +148,7 @@ svg { flex: none; }
   text-shadow: 0 2px 30px rgba(0, 0, 0, .8);
 }
 .hero__title em { color: var(--ink); }
-.hero .btn svg { animation: bob 2.2s var(--ease) infinite; }
+.hero .btn svg:not(.ico) { animation: bob 2.2s var(--ease) infinite; }
 @keyframes bob { 50% { transform: translateY(3px); } }
 
 /* ---------- Catálogo ---------- */
