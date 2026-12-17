@@ -170,7 +170,8 @@ window.PRODUCTOS_RESPALDO = [
     ],
     "colores": [
       "Café / vinotinto"
-    ]
+    ],
+    "etiqueta": "Nuevo"
   },
   {
     "id": "ref-3009",

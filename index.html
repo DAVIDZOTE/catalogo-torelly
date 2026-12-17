@@ -36,12 +36,13 @@
       <nav class="nav" aria-label="Principal">
         <a href="#catalogo">Catálogo</a>
         <a href="#como-comprar">Cómo comprar</a>
+        <a href="#contacto">Contacto</a>
         <!-- ✏️ ENLACE A LA PÁGINA PRINCIPAL: cambia el href cuando la web esté publicada -->
         <a href="#" data-web-principal>Sitio web</a>
       </nav>
 
       <!-- ✏️ REDES SOCIALES (encabezado): los enlaces se configuran en app.js → CONFIG.redes -->
-      <div class="social social--top" data-redes aria-label="Redes sociales"></div>
+      <div class="social social--top" data-redes data-con-nombre aria-label="Redes sociales"></div>
     </div>
   </header>
 
@@ -105,6 +106,27 @@
         </ol>
       </div>
     </section>
+    <!-- ===================== CONTACTO (Instagram y WhatsApp bien visibles) ===================== -->
+    <!-- ✏️ Los enlaces salen de app.js → CONFIG.whatsapp y CONFIG.redes -->
+    <section class="contact" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="container contact__inner">
+        <div>
+          <p class="eyebrow reveal">Estamos para ti</p>
+          <h2 class="section-title reveal" id="titulo-contacto">Escríbenos o <em>síguenos</em></h2>
+          <p class="contact__text reveal">Resolvemos tus dudas de tallas, pagos y envíos por WhatsApp. En Instagram verás los lanzamientos primero.</p>
+        </div>
+        <div class="contact__actions reveal">
+          <a class="cta cta--wa" id="cta-wa" href="#" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span><strong>Escríbenos por WhatsApp</strong><small id="cta-wa-num"></small></span>
+          </a>
+          <a class="cta cta--ig" id="cta-ig" href="#" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-instagram"/></svg>
+            <span><strong>Síguenos en Instagram</strong><small id="cta-ig-user"></small></span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===================== PIE DE PÁGINA ===================== -->
@@ -128,9 +150,15 @@
   </footer>
 
   <!-- Botón flotante de WhatsApp -->
-  <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-  </a>
+  <div class="floats">
+    <a class="float float--ig" id="ig-float" href="#" target="_blank" rel="noopener" aria-label="Síguenos en Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
+    </a>
+    <a class="float float--wa wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      <span class="float__label">Pedir por WhatsApp</span>
+    </a>
+  </div>
 
   <!-- ===================== VISTA RÁPIDA (modal) ===================== -->
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-nombre" hidden>

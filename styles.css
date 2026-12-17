@@ -112,12 +112,15 @@ svg { flex: none; }
   color: var(--ink-2); transition: color .3s, transform .3s var(--ease), border-color .3s, background-color .3s;
 }
 .social--top a {
-  width: 34px; height: 34px; justify-content: center;
-  border: 1px solid var(--line); border-radius: 50%;
+  height: 36px; padding: 0 14px; gap: 8px; justify-content: center;
+  border: 1px solid var(--line-2); border-radius: var(--radius-pill);
+  font-size: 13px; font-weight: 500; color: var(--ink);
 }
+.social--top a.social__whatsapp { background: var(--ink); color: #0a0908; border-color: var(--ink); }
+.social--top a.social__whatsapp:hover { color: #0a0908; box-shadow: 0 6px 24px -6px rgba(243, 234, 216, .5); }
 .social a:hover { color: var(--ink); transform: translateY(-2px); border-color: var(--line-2); }
 .social svg { width: 16px; height: 16px; }
-.social--footer { flex-direction: column; gap: 12px; }
+.social--footer { flex-direction: column; gap: 12px; justify-self: start; }
 .social--footer a { font-size: 14px; }
 
 /* ---------- Portada ---------- */
@@ -265,15 +268,33 @@ svg { flex: none; }
 .link:hover { color: var(--ink); }
 .footer__legal { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
 
-/* ---------- Botón flotante WhatsApp (como en la web) ---------- */
-.wa-float {
-  position: fixed; right: 20px; bottom: 20px; z-index: 40;
-  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--ink); color: #0a0908; box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
-  transition: transform .35s var(--ease), box-shadow .35s;
+/* ---------- Contacto ---------- */
+.contact { padding: 80px 0; border-top: 1px solid var(--line); background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(233, 217, 184, .06), transparent 70%); }
+.contact__inner { display: grid; gap: 40px; grid-template-columns: 1.1fr 1fr; align-items: center; }
+.contact__text { margin: 18px 0 0; color: var(--ink-2); max-width: 46ch; font-size: 16px; }
+.contact__actions { display: grid; gap: 14px; }
+.cta {
+  display: flex; align-items: center; gap: 18px; padding: 20px 24px; border-radius: var(--radius);
+  border: 1px solid var(--line-2); transition: transform .35s var(--ease), box-shadow .35s, background-color .35s;
 }
-.wa-float svg { width: 26px; height: 26px; }
-.wa-float:hover { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(243, 234, 216, .08), 0 10px 30px rgba(0, 0, 0, .5); }
+.cta svg { width: 30px; height: 30px; flex: none; }
+.cta span { display: grid; gap: 2px; }
+.cta strong { font-size: 18px; font-weight: 600; }
+.cta small { font-size: 14px; opacity: .7; }
+.cta--wa { background: var(--ink); color: #0a0908; border-color: var(--ink); }
+.cta--ig { background: var(--bg-2); }
+.cta:hover { transform: translateY(-3px); box-shadow: 0 14px 40px -12px rgba(243, 234, 216, .35); }
+
+/* ---------- Botones flotantes: Instagram + WhatsApp ---------- */
+.floats { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: grid; justify-items: end; gap: 12px; }
+.float {
+  height: 54px; min-width: 54px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5); transition: transform .35s var(--ease), box-shadow .35s;
+}
+.float svg { width: 26px; height: 26px; }
+.float--wa { background: var(--ink); color: #0a0908; padding: 0 22px 0 16px; font-weight: 600; font-size: 14px; }
+.float--ig { width: 54px; background: var(--bg-3); color: var(--ink); border: 1px solid var(--line-2); }
+.float:hover { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(243, 234, 216, .08), 0 10px 30px rgba(0, 0, 0, .5); }
 
 /* ---------- Vista rápida (modal) ---------- */
 .modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; }
@@ -343,6 +364,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   .modal__body { padding: 24px 22px 28px; }
   .footer__inner { grid-template-columns: 1fr 1fr; }
   .footer__brand { grid-column: 1 / -1; }
+  .contact__inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   body { font-size: 14px; }
@@ -355,8 +377,12 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   .card__quick { display: none; }
   .search { max-width: none; }
   .catalog__head { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .social--top a:nth-child(n+3) { display: none; }
-  .wa-float { width: 50px; height: 50px; right: 14px; bottom: 14px; }
+  .social--top a { width: 40px; height: 40px; padding: 0; }
+  .social--top a span { display: none; }
+  .social--top a svg { width: 18px; height: 18px; }
+  .floats { right: 14px; bottom: 14px; }
+  .float--wa { width: 54px; padding: 0; }
+  .float__label { display: none; }
 }
 
 /* Respeta a quien prefiere menos movimiento */

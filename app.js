@@ -23,8 +23,8 @@ const CONFIG = {
   //    Íconos disponibles: instagram, tiktok, facebook, whatsapp, web
   redes: [
     { nombre: "Instagram", icono: "instagram", url: "https://www.instagram.com/torelly_style" },
-    // { nombre: "TikTok",    icono: "tiktok",    url: "https://tiktok.com/@torelly" },
-    // { nombre: "Facebook",  icono: "facebook",  url: "https://facebook.com/torelly" },
+    // { nombre: "TikTok",   icono: "tiktok",   url: "https://tiktok.com/@TU_USUARIO" },
+    // { nombre: "Facebook", icono: "facebook", url: "https://facebook.com/TU_PAGINA" },
     { nombre: "WhatsApp",  icono: "whatsapp",  url: "WHATSAPP" } // "WHATSAPP" usa el número de arriba
   ],
 
@@ -279,15 +279,33 @@ function pintarRedes() {
     const conNombre = cont.hasAttribute("data-con-nombre");
     cont.innerHTML = CONFIG.redes.map((r) => {
       const url = r.url === "WHATSAPP" ? linkWhatsapp(CONFIG.mensajeGeneral) : r.url;
-      return `<a href="${escapar(url)}" target="_blank" rel="noopener" aria-label="${escapar(r.nombre)}">
-        <svg aria-hidden="true"><use href="#i-${escapar(r.icono)}"/></svg>${conNombre ? escapar(r.nombre) : ""}
+      return `<a class="social__${escapar(r.icono)}" href="${escapar(url)}" target="_blank" rel="noopener" aria-label="${escapar(r.nombre)}">
+        <svg aria-hidden="true"><use href="#i-${escapar(r.icono)}"/></svg>${conNombre ? `<span>${escapar(r.nombre)}</span>` : ""}
       </a>`;
     }).join("");
   });
-  $("#wa-float").href = linkWhatsapp(CONFIG.mensajeGeneral);
+  // Botones grandes de contacto y botones flotantes
+  const wa = linkWhatsapp(CONFIG.mensajeGeneral);
+  const ig = CONFIG.redes.find((r) => r.icono === "instagram");
+  $("#wa-float").href = wa;
+  $("#cta-wa").href = wa;
+  const n = CONFIG.whatsapp.replace(/^57/, "");
+  $("#cta-wa-num").textContent = `+57 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`;
+  if (ig) {
+    $("#ig-float").href = ig.url;
+    $("#cta-ig").href = ig.url;
+    $("#cta-ig-user").textContent = "@" + ig.url.replace(/\/+$/, "").split("/").pop();
+  } else {
+    $("#ig-float").hidden = true;
+    $("#cta-ig").hidden = true;
+  }
   $$("[data-web-principal]").forEach((a) => {
     a.href = CONFIG.webPrincipal;
-    if (CONFIG.webPrincipal === "#") a.hidden = true; // se oculta hasta que pongas el enlace
+    if (CONFIG.webPrincipal === "#") { // se oculta hasta que pongas el enlace
+      a.hidden = true;
+      const col = a.closest(".footer__col");
+      if (col) col.hidden = true;
+    }
   });
   $("#anio").textContent = new Date().getFullYear();
 }
