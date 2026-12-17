@@ -173,7 +173,7 @@ function mensajeProducto() {
   const p = productoActual;
   const talla = tallaElegida ? `, talla ${tallaElegida}` : "";
   const valor = p.precio ? ` – ${precio(p.precio)}` : "";
-  return `Hola Torelly 👋 Me interesa la *${p.nombre}* (${p.categoria})${valor}${talla}. ¿Está disponible y cuál es el precio?`;
+  return `Hola Torelly 👋 Me interesa la *${p.nombre}* (${p.categoria})${valor}${talla}. ¿Está disponible?`;
 }
 
 function abrirModal(id) {
