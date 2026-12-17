@@ -55,10 +55,21 @@
         <p class="eyebrow reveal">Catálogo · Colección 2027</p>
         <!-- ✏️ FRASE PRINCIPAL -->
         <h1 class="hero__title reveal"><em>Torelly.</em> Presencia en cada paso.</h1>
-        <a class="btn btn--light reveal" href="#catalogo">
-          Ver catálogo
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg>
-        </a>
+        <div class="hero__actions reveal">
+          <a class="btn btn--light" href="#catalogo">
+            Ver catálogo
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></svg>
+          </a>
+          <!-- ✏️ Botones de WhatsApp e Instagram en la portada (enlaces desde CONFIG en app.js) -->
+          <a class="btn btn--wa" id="hero-wa" href="#" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            WhatsApp
+          </a>
+          <a class="btn btn--ghost" id="hero-ig" href="#" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
+            @torelly_style
+          </a>
+        </div>
       </div>
     </section>
 

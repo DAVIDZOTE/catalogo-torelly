@@ -289,15 +289,18 @@ function pintarRedes() {
   const ig = CONFIG.redes.find((r) => r.icono === "instagram");
   $("#wa-float").href = wa;
   $("#cta-wa").href = wa;
+  $("#hero-wa").href = wa;
   const n = CONFIG.whatsapp.replace(/^57/, "");
   $("#cta-wa-num").textContent = `+57 ${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`;
   if (ig) {
     $("#ig-float").href = ig.url;
     $("#cta-ig").href = ig.url;
+    $("#hero-ig").href = ig.url;
     $("#cta-ig-user").textContent = "@" + ig.url.replace(/\/+$/, "").split("/").pop();
   } else {
     $("#ig-float").hidden = true;
     $("#cta-ig").hidden = true;
+    $("#hero-ig").hidden = true;
   }
   $$("[data-web-principal]").forEach((a) => {
     a.href = CONFIG.webPrincipal;
