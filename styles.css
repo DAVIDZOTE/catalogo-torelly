@@ -148,7 +148,7 @@ svg { flex: none; }
   text-shadow: 0 2px 30px rgba(0, 0, 0, .8);
 }
 .hero__title em { color: var(--ink); }
-.hero .btn svg:not(.ico) { animation: bob 2.2s var(--ease) infinite; }
+.hero .btn--light svg { animation: bob 2.2s var(--ease) infinite; }
 @keyframes bob { 50% { transform: translateY(3px); } }
 
 /* ---------- Catálogo ---------- */
@@ -212,8 +212,9 @@ svg { flex: none; }
   transition: transform .7s var(--ease);
 }
 .card:hover .card__media img { transform: scale(1.05); }
+.card__tags { position: absolute; top: 14px; left: 14px; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
 .card__tag {
-  position: absolute; top: 14px; left: 14px; padding: 5px 11px; border-radius: var(--radius-pill);
+  padding: 5px 11px; border-radius: var(--radius-pill);
   font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
   background: rgba(10, 9, 8, .7); border: 1px solid var(--line-2); backdrop-filter: blur(6px);
 }
@@ -378,7 +379,8 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   .card__name { font-size: 20px; }
   .card__cat { font-size: 9.5px; }
   .price { font-size: 13.5px; gap: 6px; }
-  .card__tag { top: 10px; left: 10px; font-size: 9px; padding: 4px 8px; }
+  .card__tags { top: 10px; left: 10px; right: 10px; gap: 4px; }
+  .card__tag { font-size: 9px; padding: 4px 8px; }
   .card__quick { display: none; }
   .search { max-width: none; }
   .catalog__head { flex-direction: column; align-items: flex-start; gap: 8px; }

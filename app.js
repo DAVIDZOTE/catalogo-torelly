@@ -89,8 +89,11 @@ const vacio = $("#vacio");
 
 function plantillaTarjeta(p, i) {
   const oferta = p.precio && p.precioAntes > p.precio;
-  const etiqueta = p.etiqueta
-    ? `<span class="card__tag ${/oferta/i.test(p.etiqueta) ? "card__tag--oferta" : ""}">${escapar(p.etiqueta)}</span>`
+  // Una o varias etiquetas: "Nuevo" o ["Más vendido", "Nuevo"]
+  const lista = [].concat(p.etiqueta || []);
+  const etiqueta = lista.length
+    ? `<span class="card__tags">${lista.map((t) =>
+        `<span class="card__tag ${/oferta/i.test(t) ? "card__tag--oferta" : ""}">${escapar(t)}</span>`).join("")}</span>`
     : "";
   return `
     <article class="card" style="--d:${(i % 4) * 70}ms" data-id="${escapar(p.id)}">
@@ -129,7 +132,7 @@ function filtrar() {
     const enCategoria = estado.categoria === "Todos" || p.categoria === estado.categoria;
     if (!enCategoria) return false;
     if (!q) return true;
-    const texto = normalizar([p.nombre, p.codigo, p.categoria, p.descripcion, p.etiqueta, ...(p.colores || [])].join(" "));
+    const texto = normalizar([p.nombre, p.codigo, p.categoria, p.descripcion, ...[].concat(p.etiqueta || []), ...(p.colores || [])].join(" "));
     return q.split(/\s+/).every((palabra) => texto.includes(palabra));
   });
 }

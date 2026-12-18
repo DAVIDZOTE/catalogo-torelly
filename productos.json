@@ -1,6 +1,41 @@
 {
-  "_instrucciones": "AQUÍ CAMBIAS LOS PRODUCTOS Y PRECIOS. Cada producto es un bloque { }. 'precio' va sin puntos ni signos (ej. 189900); si lo dejas en null se muestra 'Consultar precio'. 'precioAntes' es opcional: si lo pones, se muestra tachado como oferta. 'etiqueta' es opcional (Nuevo, Oferta, Últimas unidades...). 'imagen' es la foto de la tarjeta y 'galeria' las fotos que se ven en la vista rápida. Las categorías de los filtros salen solas de los productos. Después de editar, ejecuta herramientas/sincronizar-respaldo.py.",
+  "_instrucciones": "AQUÍ CAMBIAS LOS PRODUCTOS Y PRECIOS. Cada producto es un bloque { }. 'precio' va sin puntos ni signos (ej. 189900); si lo dejas en null se muestra 'Consultar precio'. 'precioAntes' es opcional: si lo pones, se muestra tachado como oferta. 'etiqueta' es opcional (Nuevo, Oferta, Más vendido...); para poner varias usa una lista, ej. [\"Más vendido\", \"Nuevo\"]. El orden de la lista es el orden en el catálogo: deja arriba los destacados. 'imagen' es la foto de la tarjeta y 'galeria' las fotos que se ven en la vista rápida. Las categorías de los filtros salen solas de los productos. Después de editar, ejecuta herramientas/sincronizar-respaldo.py.",
   "productos": [
+    {
+      "id": "ref-3007",
+      "codigo": "3007",
+      "nombre": "Ref. 3007",
+      "categoria": "Tenis casuales",
+      "precio": 180000,
+      "imagen": "img/catalogo/3007/portada.webp",
+      "galeria": [
+        "img/catalogo/3007/01.webp",
+        "img/catalogo/3007/02.webp",
+        "img/catalogo/3007/03.webp",
+        "img/catalogo/3007/04.webp",
+        "img/catalogo/3007/05.webp",
+        "img/catalogo/3007/06.webp",
+        "img/catalogo/3007/07.webp",
+        "img/catalogo/3007/08.webp",
+        "img/catalogo/3007/09.webp"
+      ],
+      "descripcion": "Tenis casual en combinación de tonos con suela blanca.",
+      "tallas": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "colores": [
+        "Café / vinotinto"
+      ],
+      "etiqueta": [
+        "Más vendido",
+        "Nuevo"
+      ]
+    },
     {
       "id": "ref-3001",
       "codigo": "3001",
@@ -76,6 +111,43 @@
       "etiqueta": "Más vendido"
     },
     {
+      "id": "ref-015",
+      "codigo": "015",
+      "nombre": "Ref. 015",
+      "categoria": "Botines",
+      "precio": 200000,
+      "imagen": "img/catalogo/015/portada.webp",
+      "galeria": [
+        "img/catalogo/015/01.webp",
+        "img/catalogo/015/02.webp",
+        "img/catalogo/015/03.webp",
+        "img/catalogo/015/04.webp",
+        "img/catalogo/015/05.webp",
+        "img/catalogo/015/06.webp",
+        "img/catalogo/015/07.webp",
+        "img/catalogo/015/08.webp",
+        "img/catalogo/015/09.webp",
+        "img/catalogo/015/10.webp",
+        "img/catalogo/015/11.webp",
+        "img/catalogo/015/12.webp"
+      ],
+      "descripcion": "Botín casual en nobuk, de amarrar, con costuras visibles y suela de alto agarre.",
+      "tallas": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "colores": [
+        "Azul",
+        "Negro",
+        "Café"
+      ],
+      "etiqueta": "Nuevo"
+    },
+    {
       "id": "ref-3003",
       "codigo": "3003",
       "nombre": "Ref. 3003",
@@ -142,38 +214,6 @@
       ]
     },
     {
-      "id": "ref-3007",
-      "codigo": "3007",
-      "nombre": "Ref. 3007",
-      "categoria": "Tenis casuales",
-      "precio": 180000,
-      "imagen": "img/catalogo/3007/portada.webp",
-      "galeria": [
-        "img/catalogo/3007/01.webp",
-        "img/catalogo/3007/02.webp",
-        "img/catalogo/3007/03.webp",
-        "img/catalogo/3007/04.webp",
-        "img/catalogo/3007/05.webp",
-        "img/catalogo/3007/06.webp",
-        "img/catalogo/3007/07.webp",
-        "img/catalogo/3007/08.webp",
-        "img/catalogo/3007/09.webp"
-      ],
-      "descripcion": "Tenis casual en combinación de tonos con suela blanca.",
-      "tallas": [
-        38,
-        39,
-        40,
-        41,
-        42,
-        43
-      ],
-      "colores": [
-        "Café / vinotinto"
-      ],
-      "etiqueta": "Nuevo"
-    },
-    {
       "id": "ref-3009",
       "codigo": "3009",
       "nombre": "Ref. 3009",
@@ -202,43 +242,6 @@
         "Azul",
         "Azul / vinotinto"
       ]
-    },
-    {
-      "id": "ref-015",
-      "codigo": "015",
-      "nombre": "Ref. 015",
-      "categoria": "Botines",
-      "precio": 180000,
-      "imagen": "img/catalogo/015/portada.webp",
-      "galeria": [
-        "img/catalogo/015/01.webp",
-        "img/catalogo/015/02.webp",
-        "img/catalogo/015/03.webp",
-        "img/catalogo/015/04.webp",
-        "img/catalogo/015/05.webp",
-        "img/catalogo/015/06.webp",
-        "img/catalogo/015/07.webp",
-        "img/catalogo/015/08.webp",
-        "img/catalogo/015/09.webp",
-        "img/catalogo/015/10.webp",
-        "img/catalogo/015/11.webp",
-        "img/catalogo/015/12.webp"
-      ],
-      "descripcion": "Botín casual de amarrar con costuras visibles y suela de alto agarre.",
-      "tallas": [
-        38,
-        39,
-        40,
-        41,
-        42,
-        43
-      ],
-      "colores": [
-        "Azul",
-        "Gris",
-        "Café"
-      ],
-      "etiqueta": "Nuevo"
     },
     {
       "id": "ref-1008",
@@ -270,7 +273,7 @@
       "codigo": "1033",
       "nombre": "Ref. 1033",
       "categoria": "Botines",
-      "precio": 170000,
+      "precio": 200000,
       "imagen": "img/catalogo/1033/portada.webp",
       "galeria": [
         "img/catalogo/1033/01.webp",
@@ -287,7 +290,9 @@
         43
       ],
       "colores": [
-        "Negro"
+        "Negro",
+        "Tabaco",
+        "Café"
       ]
     },
     {
@@ -411,7 +416,7 @@
       "codigo": "1002",
       "nombre": "Ref. 1002",
       "categoria": "Formales",
-      "precio": 180000,
+      "precio": 150000,
       "imagen": "img/catalogo/1002/portada.webp",
       "galeria": [
         "img/catalogo/1002/01.webp",
@@ -436,7 +441,7 @@
       "codigo": "1004",
       "nombre": "Ref. 1004",
       "categoria": "Formales",
-      "precio": 180000,
+      "precio": 150000,
       "imagen": "img/catalogo/1004/portada.webp",
       "galeria": [
         "img/catalogo/1004/01.webp",
